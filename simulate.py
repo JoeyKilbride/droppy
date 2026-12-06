@@ -266,8 +266,6 @@ def Iterate(RunTimeInputs, output_target, plot=False):
             elif (RunTimeInputs['mode'] == "CCA"):
                 Vi=np.where(Vi<0,0,Vi)
                 if RunTimeInputs['model'] == "Sandwich":
-                    print(theta)
-                    print(Vi)
                     r0 = pm.GetBase_Sandwich(theta, Vi/1000, RunTimeInputs['h'])
                 else:
                     r0 = pm.GetBase(theta, Vi/1000)
@@ -279,12 +277,12 @@ def Iterate(RunTimeInputs, output_target, plot=False):
                     RunTimeInputs['D'], RunTimeInputs['molar_masses'][0], 
                     RunTimeInputs['surface_tension'], RunTimeInputs['Ambient_T'],
                     RunTimeInputs['n_mols'][alive], RunTimeInputs['i'])
-            elif RunTimeInputs['model'] == "Sandwich":
+            if RunTimeInputs['model'] == "Sandwich":
                 dVdt_iso = pm.sandwichIsolated(csat ,RH, r0[alive], theta[alive], Vi[alive], RunTimeInputs['h'], RunTimeInputs['Rs'], RunTimeInputs['rc'][alive], RunTimeInputs['rho_liquid'],
                     RunTimeInputs['D'], RunTimeInputs['molar_masses'][0], 
                     RunTimeInputs['surface_tension'], RunTimeInputs['Ambient_T'],
                     RunTimeInputs['n_mols'][alive], RunTimeInputs['i'])
-            else:
+            if RunTimeInputs['model']=='Masoud':
                 dVdt_iso = pm.getIsolated_Masoud(csat ,RH, r0[alive], theta[alive], Vi[alive], RunTimeInputs['rho_liquid'], 
                     RunTimeInputs['D'], RunTimeInputs['molar_masses'][0], 
                     RunTimeInputs['surface_tension'], RunTimeInputs['Ambient_T'],
