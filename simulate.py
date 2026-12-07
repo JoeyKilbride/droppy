@@ -291,10 +291,12 @@ def Iterate(RunTimeInputs, output_target, plot=False):
 
             if RunTimeInputs['model'] == "Masoud":
                 tic = time.perf_counter()
+                print("length iso:", len(dVdt_iso))
                 dVdt_new = pm.Masoud(xc[alive], yc[alive], r0[alive], dVdt_iso, theta[alive], RunTimeInputs['n_nearest'], RunTimeInputs['within_d'], RunTimeInputs['matrix_solver'], RunTimeInputs['nterms'])
                 toc = time.perf_counter()
                 print(f"Matrix inversion time: {toc-tic:.3f}s")
                 #dVdt_new=dVdt_new+(dVdt_new) #*rand_evap[alive]
+                print("length dVdtnew: ", len(dVdt_new))
                 dVdt[alive] = deepcopy(dVdt_new) #*bias[alive] # update new evaporation rates for living droplets 
             
             if RunTimeInputs['model'] == 'Wray':  
