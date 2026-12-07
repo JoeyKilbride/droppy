@@ -276,22 +276,22 @@ def Iterate(RunTimeInputs, output_target, plot=False):
                 dVdt_iso    = pm.getIsolated_Wray(csat ,RH, r0[alive], Vi[alive], RunTimeInputs['rho_liquid'], 
                     RunTimeInputs['D'], RunTimeInputs['molar_masses'][0], 
                     RunTimeInputs['surface_tension'], RunTimeInputs['Ambient_T'],
-                    RunTimeInputs['n_mols'][alive], RunTimeInputs['i'])
+                    nmols[alive], RunTimeInputs['i'])
             if RunTimeInputs['model'] == "Sandwich":
                 dVdt_iso = pm.sandwichIsolated(csat ,RH, r0[alive], theta[alive], Vi[alive], RunTimeInputs['h'], RunTimeInputs['Rs'], RunTimeInputs['rc'][alive], RunTimeInputs['rho_liquid'],
                     RunTimeInputs['D'], RunTimeInputs['molar_masses'][0], 
                     RunTimeInputs['surface_tension'], RunTimeInputs['Ambient_T'],
-                    RunTimeInputs['n_mols'][alive], RunTimeInputs['i'])
+                    nmols[alive], RunTimeInputs['i'])
             if RunTimeInputs['model']=='Masoud':
                 dVdt_iso = pm.getIsolated_Masoud(csat ,RH, r0[alive], theta[alive], Vi[alive], RunTimeInputs['rho_liquid'], 
                     RunTimeInputs['D'], RunTimeInputs['molar_masses'][0], 
                     RunTimeInputs['surface_tension'], RunTimeInputs['Ambient_T'],
-                    RunTimeInputs['n_mols'][alive], RunTimeInputs['i']) # Using Hu & Larson 2002 eqn. 19
+                    nmols[alive], RunTimeInputs['i']) # Using Hu & Larson 2002 eqn. 19
             if RunTimeInputs['model']=='Mean field':
                 dVdt_iso = pm.getIsolated_Masoud(csat ,RH, r0[alive], theta[alive], Vi[alive], RunTimeInputs['rho_liquid'], 
                     RunTimeInputs['D'], RunTimeInputs['molar_masses'][0], 
                     RunTimeInputs['surface_tension'], RunTimeInputs['Ambient_T'],
-                    RunTimeInputs['n_mols'][alive], RunTimeInputs['i']) # Using Hu & Larson 2002 eqn. 19
+                    nmols[alive], RunTimeInputs['i']) # Using Hu & Larson 2002 eqn. 19
 
             if RunTimeInputs['model'] == "Masoud":
                 tic = time.perf_counter()
