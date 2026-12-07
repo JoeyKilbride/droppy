@@ -287,16 +287,18 @@ def Iterate(RunTimeInputs, output_target, plot=False):
                     RunTimeInputs['D'], RunTimeInputs['molar_masses'][0], 
                     RunTimeInputs['surface_tension'], RunTimeInputs['Ambient_T'],
                     RunTimeInputs['n_mols'][alive], RunTimeInputs['i']) # Using Hu & Larson 2002 eqn. 19
-
+            if RunTimeInputs['model']=='Mean field':
+                dVdt_iso = pm.getIsolated_Masoud(csat ,RH, r0[alive], theta[alive], Vi[alive], RunTimeInputs['rho_liquid'], 
+                    RunTimeInputs['D'], RunTimeInputs['molar_masses'][0], 
+                    RunTimeInputs['surface_tension'], RunTimeInputs['Ambient_T'],
+                    RunTimeInputs['n_mols'][alive], RunTimeInputs['i']) # Using Hu & Larson 2002 eqn. 19
 
             if RunTimeInputs['model'] == "Masoud":
                 tic = time.perf_counter()
-                print("length iso:", len(dVdt_iso))
                 dVdt_new = pm.Masoud(xc[alive], yc[alive], r0[alive], dVdt_iso, theta[alive], RunTimeInputs['n_nearest'], RunTimeInputs['within_d'], RunTimeInputs['matrix_solver'], RunTimeInputs['nterms'])
                 toc = time.perf_counter()
                 print(f"Matrix inversion time: {toc-tic:.3f}s")
                 #dVdt_new=dVdt_new+(dVdt_new) #*rand_evap[alive]
-                print("length dVdtnew: ", len(dVdt_new))
                 dVdt[alive] = deepcopy(dVdt_new) #*bias[alive] # update new evaporation rates for living droplets 
             
             if RunTimeInputs['model'] == 'Wray':  
