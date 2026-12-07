@@ -98,7 +98,7 @@ def Iterate(RunTimeInputs, output_target, plot=False):
             RunTimeInputs['surface_tension'], RunTimeInputs['Ambient_T'],
             RunTimeInputs['n_mols'], RunTimeInputs['i'])
     elif RunTimeInputs['model'] == "Sandwich":
-        dVdt_iso = pm.sandwichIsolated(csat ,RH, r0, theta, V, RunTimeInputs['h'], RunTimeInputs['Rs'], RunTimeInputs['rc'], RunTimeInputs['rho_liquid'],
+        dVdt_iso = pm.sandwichIsolated(csat ,RH, r0, theta, Vi, RunTimeInputs['h'], RunTimeInputs['Rs'], RunTimeInputs['rc'], RunTimeInputs['rho_liquid'],
             RunTimeInputs['D'], RunTimeInputs['molar_masses'][0], 
             RunTimeInputs['surface_tension'], RunTimeInputs['Ambient_T'],
             RunTimeInputs['n_mols'], RunTimeInputs['i'])

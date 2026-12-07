@@ -738,7 +738,7 @@ def kohler(n,Mm,sigma,T,rho,radius, V, i=1):
     The Kelvin effect and The Raoult effect."""
     Di = radius*2 # diameter (m)
     kelvin = (4*Mm*sigma)/(8.314*(T+273.15)*rho*Di)
-    Raoult = (n*i*Mm)/(rho*V)
+    Raoult = (n*i*Mm)/(rho*(V/1000))
     p_eq = np.exp(kelvin-Raoult)
     return p_eq
 
